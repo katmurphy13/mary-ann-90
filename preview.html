@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@600;700&family=Playfair+Display:ital,wght@0,800;1,700&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;background:#050505}
+.card{width:1200px;height:630px;position:relative;overflow:hidden;display:grid;place-items:center;text-align:center;
+ background:radial-gradient(ellipse at 50% 45%,#221c10 0%,#0a0907 60%,#050505 100%);font-family:Montserrat,sans-serif;color:#fff}
+canvas{position:absolute;inset:0}
+.in{position:relative}
+.gold{background:linear-gradient(100deg,#9a6f1e 0%,#e9c768 18%,#fff4c2 30%,#d9a93c 44%,#f7dc84 58%,#fff7d6 66%,#c08f2c 80%,#f2d27a 100%);
+ -webkit-background-clip:text;background-clip:text;color:transparent}
+.cap{font-weight:600;font-size:26px;letter-spacing:.24em;color:#e9e4d8;margin:0}
+.sur{font:800 110px/1.1 "Playfair Display",serif;letter-spacing:.04em;margin:0;padding:0 .05em .05em;filter:drop-shadow(0 0 16px rgba(255,225,140,.45))}
+.row{display:flex;align-items:center;justify-content:center;gap:26px;margin-top:-6px}
+.n{font:800 120px/1.05 "Playfair Display",serif;font-variant-numeric:lining-nums;padding-bottom:.08em}
+.n i{font:italic 700 56px "Playfair Display",serif;vertical-align:top;position:relative;top:.2em;margin-left:-.05em}
+.bd{font-weight:700;font-size:40px;letter-spacing:.12em;text-align:left;line-height:1.15}
+.name{font:400 84px/1.4 "Great Vibes",cursive;margin:-10px 0 0;padding:.1em .4em .25em}
+</style></head><body>
+<div class="card" id="card"><canvas id="c" width="1200" height="630"></canvas>
+<div class="in">
+ <p class="cap">You're invited to a</p>
+ <p class="sur gold">SURPRISE</p>
+ <div class="row"><span class="n gold">90<i class="gold">th</i></span><span class="bd">BIRTHDAY<br>CELEBRATION</span></div>
+ <p class="name gold">Mary Ann Maggio</p>
+</div></div>
+<script>
+const c=document.getElementById('c').getContext('2d');const g=["#fff4c2","#f7dc84","#e9c768","#d9a93c","#c08f2c","#ffffff"];
+for(let i=0;i<900;i++){const y=Math.pow(Math.random(),2.4)*630*.45;c.globalAlpha=Math.random()*.7+.3;c.fillStyle=g[i%6];c.beginPath();c.arc(Math.random()*1200,y,Math.random()*1.8+.3,0,7);c.fill();}
+for(let i=0;i<60;i++){c.globalAlpha=.8;c.fillStyle=g[i%5];c.beginPath();c.arc(Math.random()*1200,Math.random()*630,Math.random()*3+1.5,0,7);c.fill();}
+</script></body></html>
