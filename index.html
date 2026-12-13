@@ -104,6 +104,7 @@ input[type=number]{max-width:140px}
 textarea{min-height:100px;resize:vertical}
 textarea.long{min-height:190px}
 .choices{display:grid;gap:10px}
+.choices.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 label.choice{display:flex;align-items:center;gap:12px;min-height:50px;padding:10px 14px;border:1px solid #5a4d2e;border-radius:8px;cursor:pointer;
  font:500 16px Montserrat,Arial,sans-serif;color:var(--ink);margin:0}
 label.choice input{width:20px;height:20px;accent-color:var(--gold);flex:none}
@@ -295,8 +296,11 @@ footer{position:relative;overflow:hidden;padding:70px 0 80px;border-top:1px soli
     <input type="text" id="m-name" autocomplete="name" required>
    </div>
    <div>
-    <label for="m-how">How You Know Mary Ann <span class="opt">(optional)</span></label>
-    <input type="text" id="m-how" placeholder="Neighbor, cousin, friend from church&hellip;">
+    <label id="m-how-l">How You Know Mary Ann</label>
+    <div class="choices two" role="radiogroup" aria-labelledby="m-how-l">
+     <label class="choice"><input type="radio" name="how" value="Friend"> Friend</label>
+     <label class="choice"><input type="radio" name="how" value="Family"> Family</label>
+    </div>
    </div>
    <div>
     <label for="m-text">Your Memory or Message</label>
@@ -456,7 +460,7 @@ footer{position:relative;overflow:hidden;padding:70px 0 80px;border-top:1px soli
   try {
    await send(MEM_URL, {
     "entry.71754818": name,
-    "entry.946843751": $("m-how").value.trim(),
+    "entry.946843751": (mForm.querySelector("input[name=how]:checked")||{}).value || "",
     "entry.612390028": text,
     "entry.671983619": $("m-files").checked ? "Yes" : ""
    });
