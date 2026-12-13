@@ -9,128 +9,158 @@
 <meta property="og:title" content="You're Invited">
 <meta property="og:description" content="Saturday, May 15, 2027. Open for the details, and please keep it to yourself.">
 <meta name="description" content="Saturday, May 15, 2027. Open for the details.">
-<meta name="theme-color" content="#0d0d0d">
+<meta name="theme-color" content="#050505">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Oswald:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0d0d0d;--panel:#161513;--gold:#c9a961;--champ:#e9dcb5;--ink:#f6f1e4;--muted:#b9b09a;--line:rgba(201,169,97,.35)}
+:root{
+ --bg:#050505;--panel:#111010;--ink:#ffffff;--soft:#e9e4d8;--muted:#b8b2a4;
+ --gold:#e6c35c;--gold-deep:#b8892b;--line:rgba(230,195,92,.35);
+ --metal:linear-gradient(100deg,#9a6f1e 0%,#e9c768 18%,#fff4c2 30%,#d9a93c 44%,#f7dc84 58%,#fff7d6 66%,#c08f2c 80%,#f2d27a 100%);
+}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.6 "Cormorant Garamond",Georgia,serif;overflow-x:clip}
-a{color:var(--champ)}
-.wrap{max-width:720px;margin:0 auto;padding:0 22px}
-section{padding:56px 0;border-top:1px solid var(--line)}
-h2{font:400 clamp(30px,6vw,42px)/1.1 "Abril Fatface",Georgia,serif;color:var(--ink);margin:0 0 6px;text-align:center}
-.sub{font:400 15px/1.4 Oswald,Arial,sans-serif;letter-spacing:.08em;color:var(--gold);text-align:center;margin:0 0 28px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Montserrat,Arial,sans-serif;overflow-x:clip}
+a{color:var(--gold)}
+.wrap{max-width:720px;margin:0 auto;padding:0 22px;position:relative;z-index:1}
+section{position:relative;padding:64px 0;border-top:1px solid var(--line)}
 p{margin:0 0 16px}
 
+/* Shiny gold text */
+.gold{background:var(--metal);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+ animation:shine 6s ease-in-out infinite}
+@keyframes shine{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+
+.script{font-family:"Great Vibes",cursive;font-weight:400;line-height:1.05}
+.caps{font:600 14px/1.5 Montserrat,Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase}
+
 /* Hero */
-.hero{min-height:100svh;display:grid;place-items:center;text-align:center;padding:48px 0 40px;
- background:radial-gradient(ellipse at 50% 35%,#24211b 0%,#0d0d0d 62%)}
-.rays{width:120px;height:44px;margin:0 auto 6px;display:block}
-.limited{font:500 15px Oswald,Arial,sans-serif;letter-spacing:.14em;color:var(--champ);display:flex;align-items:center;justify-content:center;gap:12px}
-.limited svg{width:64px;height:22px}
-.join{font:500 clamp(20px,4.5vw,26px)/1.3 "Cormorant Garamond",Georgia,serif;font-style:italic;color:var(--champ);margin:18px 0 4px}
-.surprise{font:400 clamp(44px,12vw,92px)/1 "Abril Fatface",Georgia,serif;color:var(--ink);margin:4px 0 0;letter-spacing:.02em;
- text-shadow:3px 3px 0 var(--gold)}
-.ninety{font:400 clamp(26px,6vw,40px)/1.15 "Abril Fatface",Georgia,serif;color:var(--ink);margin:8px 0 0}
-.curl{width:140px;height:26px;display:block;margin:14px auto}
-.ribbon{display:inline-block;position:relative;margin:6px auto 0;padding:10px 34px;border:1.5px solid var(--champ);
- font:500 clamp(17px,4vw,22px) Oswald,Arial,sans-serif;letter-spacing:.06em;color:var(--gold);transform:rotate(-3deg);background:var(--bg)}
-.ribbon:before,.ribbon:after{content:"";position:absolute;top:8px;width:26px;height:100%;border:1.5px solid var(--champ);z-index:-1;background:var(--bg)}
-.ribbon:before{left:-20px;border-right:0}.ribbon:after{right:-20px;border-left:0}
-.honoree{font:600 clamp(26px,6vw,36px)/1.2 "Cormorant Garamond",Georgia,serif;color:var(--champ);margin:28px 0 0}
-.when{font:500 17px/1.5 Oswald,Arial,sans-serif;letter-spacing:.06em;color:var(--ink);margin:14px 0 0}
-.hush{display:inline-block;margin-top:26px;font:500 14px/1.4 Oswald,Arial,sans-serif;letter-spacing:.06em;color:var(--bg);background:var(--gold);padding:8px 16px;border-radius:999px}
-.jump{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.hero{position:relative;min-height:100svh;display:grid;place-items:center;text-align:center;padding:120px 0 56px;overflow:hidden;
+ background:radial-gradient(ellipse at 50% 40%,#1e1a12 0%,#0a0907 55%,#050505 100%)}
+canvas.fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.hero .caps{color:var(--soft)}
+.ninety{display:flex;align-items:flex-start;justify-content:center;gap:4px;margin:6px 0 0}
+.ninety .num{font:800 clamp(130px,34vw,220px)/.9 "Playfair Display",Georgia,serif;letter-spacing:-.02em;
+ filter:drop-shadow(0 4px 18px rgba(230,195,92,.35))}
+.ninety .th{font:700 clamp(36px,9vw,58px)/1 "Playfair Display",Georgia,serif;margin-top:.35em;color:var(--ink)}
+.bday{font:700 clamp(26px,7vw,44px)/1.1 Montserrat,Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin:10px 0 0}
+.honor{margin:22px 0 2px}
+.name{font-size:clamp(54px,15vw,96px);margin:0;padding:0 .1em;filter:drop-shadow(0 2px 10px rgba(230,195,92,.3))}
+.when{margin:22px auto 0;font:500 17px/1.6 Montserrat,Arial,sans-serif;color:var(--soft)}
+.when b{color:var(--ink);font-weight:700}
+.hush{display:inline-block;margin-top:24px;font:600 13px/1.4 Montserrat,Arial,sans-serif;letter-spacing:.06em;color:#1a1306;
+ background:var(--metal);background-size:200% 100%;padding:9px 18px;border-radius:999px}
+.jump{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
 
 /* Buttons */
-.btn{display:inline-block;min-height:48px;padding:12px 26px;border-radius:4px;border:1.5px solid var(--gold);
- font:500 17px/1.4 Oswald,Arial,sans-serif;letter-spacing:.06em;text-decoration:none;cursor:pointer;text-align:center}
-.btn.solid{background:var(--gold);color:#0d0d0d}
-.btn.ghost{background:transparent;color:var(--champ)}
-.btn:focus-visible,input:focus-visible,textarea:focus-visible,label.choice:focus-within{outline:3px solid var(--champ);outline-offset:3px}
+.btn{display:inline-block;min-height:50px;padding:14px 28px;border-radius:999px;border:1.5px solid var(--gold);
+ font:700 15px/1.3 Montserrat,Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;cursor:pointer;text-align:center}
+.btn.solid{background:var(--metal);background-size:200% 100%;color:#1a1306;border-color:#f3d77e;box-shadow:0 6px 24px rgba(230,195,92,.25)}
+.btn.solid:hover{background-position:100% 0}
+.btn.ghost{background:transparent;color:var(--gold)}
+.btn.big{font-size:17px;padding:18px 34px;min-height:58px}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,label.choice:focus-within{outline:3px solid #fff4c2;outline-offset:3px}
 .btn[disabled]{opacity:.6;cursor:wait}
 
+/* Section heads */
+.head{text-align:center;margin-bottom:30px}
+.head h2{font-size:clamp(50px,12vw,72px);margin:0}
+.head .caps{color:var(--gold);margin:6px 0 0}
+
 /* Details */
-.details{display:grid;gap:22px}
-.item{text-align:center}
-.item h3{font:500 15px Oswald,Arial,sans-serif;letter-spacing:.12em;color:var(--gold);margin:0 0 4px}
-.item .big{font:600 24px/1.3 "Cormorant Garamond",Georgia,serif;color:var(--ink)}
-.item .note{color:var(--muted);font-size:18px}
-.timeline{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px 0 0}
-.timeline div{border:1px solid var(--line);padding:12px 6px;border-radius:4px}
-.timeline b{display:block;font:500 20px Oswald,Arial,sans-serif;color:var(--champ)}
-.timeline span{font-size:16px;color:var(--muted);line-height:1.3;display:block}
-.timeline .key{border-color:var(--gold);background:rgba(201,169,97,.1)}
+.details{display:grid;gap:30px;text-align:center}
+.item .caps{color:var(--gold);font-size:13px;margin-bottom:4px}
+.item .big{font:700 24px/1.3 "Playfair Display",Georgia,serif;color:var(--ink)}
+.item .note{font-size:15px;margin-top:4px}
+.timeline{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.timeline div{border:1px solid var(--line);padding:14px 6px;border-radius:10px;background:rgba(255,255,255,.02)}
+.timeline b{display:block;font:700 22px "Playfair Display",Georgia,serif;color:var(--ink)}
+.timeline span{font-size:13px;color:var(--muted);line-height:1.35;display:block;margin-top:2px}
+.timeline .key{border-color:var(--gold);background:rgba(230,195,92,.08)}
+.timeline .key b{color:var(--gold)}
 
 /* Forms */
-form{display:grid;gap:18px;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:24px}
-label{display:block;font:500 15px/1.4 Oswald,Arial,sans-serif;letter-spacing:.05em;color:var(--champ);margin-bottom:6px}
+form{display:grid;gap:18px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px}
+label{display:block;font:600 15px/1.4 Montserrat,Arial,sans-serif;color:var(--soft);margin-bottom:7px}
 .opt{color:var(--muted);font-weight:400}
-input[type=text],input[type=number],textarea{width:100%;font:500 17px/1.4 "Cormorant Garamond",Georgia,serif;font-size:18px;color:var(--ink);
- background:#0d0d0d;border:1px solid #5b5240;border-radius:4px;padding:12px 14px}
+input[type=text],input[type=number],textarea{width:100%;font:400 17px/1.45 Montserrat,Arial,sans-serif;color:var(--ink);
+ background:#050505;border:1px solid #5a4d2e;border-radius:8px;padding:13px 14px}
 input[type=number]{max-width:140px}
-textarea{min-height:110px;resize:vertical}
-textarea.long{min-height:200px}
+textarea{min-height:100px;resize:vertical}
+textarea.long{min-height:190px}
 .choices{display:grid;gap:10px}
-label.choice{display:flex;align-items:center;gap:12px;min-height:48px;padding:10px 14px;border:1px solid #5b5240;border-radius:4px;cursor:pointer;
- font:500 18px "Cormorant Garamond",Georgia,serif;letter-spacing:0;color:var(--ink);margin:0}
-label.choice input{width:20px;height:20px;accent-color:var(--gold)}
-.prompts{border-left:2px solid var(--gold);padding:4px 0 4px 16px;margin:0 0 22px;color:var(--champ);font-style:italic}
-.prompts p{margin:0 0 6px}
-.err{color:#ffb4a8;font:500 15px Oswald,Arial,sans-serif;letter-spacing:.03em;display:none;margin:0}
-.thanks{display:none;text-align:center;background:var(--panel);border:1px solid var(--gold);border-radius:6px;padding:28px 22px}
-.thanks h3{font:400 30px/1.1 "Abril Fatface",Georgia,serif;margin:0 0 8px;color:var(--ink)}
-.alt{text-align:center;color:var(--muted);font-size:18px;margin-top:18px}
-.upload{margin-top:26px;text-align:center;border:1px dashed var(--gold);border-radius:6px;padding:24px 18px}
-.upload h3{font:500 17px Oswald,Arial,sans-serif;letter-spacing:.08em;color:var(--gold);margin:0 0 8px}
+label.choice{display:flex;align-items:center;gap:12px;min-height:50px;padding:10px 14px;border:1px solid #5a4d2e;border-radius:8px;cursor:pointer;
+ font:500 16px Montserrat,Arial,sans-serif;color:var(--ink);margin:0}
+label.choice input{width:20px;height:20px;accent-color:var(--gold);flex:none}
+.err{color:#ffb4a8;font:600 15px Montserrat,Arial,sans-serif;display:none;margin:0}
+.thanks{display:none;text-align:center;background:var(--panel);border:1px solid var(--gold);border-radius:14px;padding:30px 22px}
+.thanks h3{font:400 48px/1 "Great Vibes",cursive;margin:0 0 10px}
+.alt{text-align:center;color:var(--muted);font-size:16px;margin-top:20px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 
-footer{padding:56px 0 70px;border-top:1px solid var(--line);text-align:center}
-.love{font:italic 500 22px/1.5 "Cormorant Garamond",Georgia,serif;color:var(--champ)}
-.names{font:400 clamp(24px,5vw,32px)/1.3 "Abril Fatface",Georgia,serif;color:var(--ink);margin-top:10px}
-@media (max-width:520px){body{font-size:18px}form{padding:18px}.timeline b{font-size:17px}}
+/* Vault */
+.intro{text-align:center;font-size:18px;color:var(--soft);max-width:580px;margin:0 auto 30px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 30px;text-align:center}
+.three div{border:1px solid var(--line);border-radius:12px;padding:18px 8px;background:rgba(230,195,92,.05)}
+.three svg{width:34px;height:34px;display:block;margin:0 auto 8px}
+.three b{display:block;font:700 15px Montserrat,Arial,sans-serif;color:var(--ink)}
+.three span{display:block;font-size:13px;color:var(--muted);line-height:1.35;margin-top:3px}
+.photos{position:relative;overflow:hidden;text-align:center;border-radius:16px;padding:40px 22px 36px;margin-bottom:34px;
+ background:radial-gradient(ellipse at 50% 0%,#2a2210 0%,#110f0b 70%);border:1.5px solid var(--gold)}
+.photos h3{font:700 clamp(26px,6vw,34px)/1.15 "Playfair Display",Georgia,serif;margin:0 0 10px}
+.photos p{color:var(--soft);max-width:520px;margin:0 auto 14px}
+.photos ul{list-style:none;padding:0;margin:0 auto 24px;max-width:460px;text-align:left;display:grid;gap:8px}
+.photos li{padding-left:28px;position:relative;color:var(--soft);font-size:16px}
+.photos li::before{content:"";position:absolute;left:4px;top:.45em;width:12px;height:12px;background:var(--metal);
+ clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}
+.photos .small{font-size:14px;color:var(--muted);margin:16px auto 0}
+.or{display:flex;align-items:center;gap:14px;margin:0 0 22px;color:var(--gold)}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.prompts{border-left:2px solid var(--gold);padding:2px 0 2px 16px;margin:0 0 22px;color:var(--soft);font-style:italic}
+.prompts p{margin:0 0 6px}
+
+footer{position:relative;overflow:hidden;padding:70px 0 80px;border-top:1px solid var(--line);text-align:center}
+.love{font-size:18px;color:var(--soft);max-width:520px;margin:0 auto}
+.lovescript{font-size:44px;margin:22px 0 4px}
+.names{font:700 clamp(22px,5.5vw,30px)/1.3 "Playfair Display",Georgia,serif;color:var(--ink)}
+
+@media (max-width:520px){
+ body{font-size:16px}form{padding:20px}
+ .three{grid-template-columns:1fr}.three div{display:grid;grid-template-columns:40px 1fr;text-align:left;align-items:center;gap:0 12px;padding:14px}
+ .three svg{grid-row:span 2;margin:0}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.gold{animation:none}}
 </style>
 </head>
 <body>
 
 <header class="hero">
+ <canvas class="fx" id="fx-hero" aria-hidden="true"></canvas>
  <div class="wrap">
-  <svg class="rays" viewBox="0 0 120 44" aria-hidden="true" fill="none" stroke="#c9a961" stroke-width="2.5" stroke-linecap="round">
-   <path d="M60 4v26M44 8l7 22M76 8l-7 22M30 16l14 16M90 16L76 32"/>
-  </svg>
-  <div class="limited">
-   <svg viewBox="0 0 64 22" aria-hidden="true" fill="none" stroke="#c9a961" stroke-width="1.6"><path d="M62 11H24c-8 0-10-8-4-9 5-1 6 6 1 7-6 2-12-2-19 2"/></svg>
-   Limited Edition
-   <svg viewBox="0 0 64 22" aria-hidden="true" fill="none" stroke="#c9a961" stroke-width="1.6" style="transform:scaleX(-1)"><path d="M62 11H24c-8 0-10-8-4-9 5-1 6 6 1 7-6 2-12-2-19 2"/></svg>
-  </div>
-  <p class="join">Join us for a</p>
-  <h1 class="surprise">SURPRISE</h1>
-  <p class="ninety">90th Birthday Celebration</p>
-  <svg class="curl" viewBox="0 0 140 26" aria-hidden="true" fill="none" stroke="#c9a961" stroke-width="1.8" stroke-linecap="round">
-   <path d="M6 14c14 0 18-10 30-6s-2 14-8 8M134 14c-14 0-18-10-30-6s2 14 8 8M50 14c6-8 14-8 20 0 6-8 14-8 20 0"/>
-  </svg>
-  <div class="ribbon">Aged to Perfection</div>
-  <p class="honoree">for Mary Ann Maggio</p>
-  <p class="when">Saturday, May 15, 2027 &middot; 12:00 to 4:30 pm<br>Nyack Seaport &middot; Nyack, New York</p>
+  <p class="caps">Please join us for a surprise</p>
+  <div class="ninety"><span class="num gold">90</span><span class="th">th</span></div>
+  <p class="bday">Birthday Celebration</p>
+  <p class="caps honor">In honor of</p>
+  <h1 class="script name gold">Mary Ann Maggio</h1>
+  <p class="when"><b>Saturday, May 15, 2027</b><br>12:00 to 4:30 pm<br>Nyack Seaport &middot; Nyack, New York</p>
   <span class="hush">Shh! It's a surprise. Please don't share or post this link.</span>
   <div class="jump">
    <a class="btn solid" href="#rsvp">RSVP</a>
-   <a class="btn ghost" href="#memories">Add a Memory</a>
+   <a class="btn ghost" href="#vault">Send Photos and Memories</a>
   </div>
  </div>
 </header>
 
 <section id="details">
  <div class="wrap">
-  <h2>The Details</h2>
-  <p class="sub">Please arrive promptly</p>
+  <div class="head">
+   <h2 class="script gold">The Details</h2>
+   <p class="caps">Please arrive promptly</p>
+  </div>
   <div class="details">
    <div class="item">
-    <h3>When</h3>
+    <div class="caps">When</div>
     <div class="big">Saturday, May 15, 2027</div>
     <div class="timeline">
      <div class="key"><b>12:00</b><span>Please arrive by noon</span></div>
@@ -139,13 +169,13 @@ footer{padding:56px 0 70px;border-top:1px solid var(--line);text-align:center}
     </div>
    </div>
    <div class="item">
-    <h3>Where</h3>
+    <div class="caps">Where</div>
     <div class="big">Nyack Seaport</div>
     <div>21 Burd Street, Nyack, New York 10960</div>
     <div class="note"><a href="https://www.google.com/maps/search/?api=1&query=21+Burd+Street+Nyack+NY+10960" target="_blank" rel="noopener">Open in Maps</a></div>
    </div>
    <div class="item">
-    <h3>Parking</h3>
+    <div class="caps">Parking</div>
     <div class="big">Valet Parking</div>
     <div>2 Spear Street, Nyack, New York 10960</div>
     <div class="note"><a href="https://www.google.com/maps/search/?api=1&query=2+Spear+Street+Nyack+NY+10960" target="_blank" rel="noopener">Open in Maps</a></div>
@@ -156,8 +186,10 @@ footer{padding:56px 0 70px;border-top:1px solid var(--line);text-align:center}
 
 <section id="rsvp">
  <div class="wrap">
-  <h2>RSVP</h2>
-  <p class="sub">Kindly reply by April 1, 2027</p>
+  <div class="head">
+   <h2 class="script gold">Kindly Reply</h2>
+   <p class="caps">RSVP by April 1, 2027</p>
+  </div>
   <form id="rsvpForm" novalidate>
    <div>
     <label for="r-name">Your Name</label>
@@ -187,7 +219,7 @@ footer{padding:56px 0 70px;border-top:1px solid var(--line);text-align:center}
    <button class="btn solid" type="submit" id="r-btn">Send My RSVP</button>
   </form>
   <div class="thanks" id="r-thanks" role="status">
-   <h3>Thank You!</h3>
+   <h3 class="gold">Thank You!</h3>
    <p id="r-thanks-msg">Your RSVP is in. We can't wait to celebrate with you.</p>
    <p>Remember: it's a surprise, so mum's the word.</p>
   </div>
@@ -195,11 +227,46 @@ footer{padding:56px 0 70px;border-top:1px solid var(--line);text-align:center}
  </div>
 </section>
 
-<section id="memories">
+<section id="vault">
  <div class="wrap">
-  <h2>The Memory Book</h2>
-  <p class="sub">Your words are the gift &middot; Please send by April 20, 2027</p>
-  <p>We're creating a memory book for Mary Ann's gift. Please write something to add to it. Here are a few ideas to get you started:</p>
+  <div class="head">
+   <h2 class="script gold">The Memory Vault</h2>
+   <p class="caps">Please send by April 20, 2027</p>
+  </div>
+  <p class="intro">Ninety years deserves a vault full of memories. Help us fill it with your photos, video messages, and stories. They'll play in a slideshow at the party and become a keepsake for Mary Ann.</p>
+
+  <div class="three">
+   <div>
+    <svg viewBox="0 0 24 24" fill="none" stroke="#e6c35c" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>
+    <b>Photos</b><span>For the party slideshow</span>
+   </div>
+   <div>
+    <svg viewBox="0 0 24 24" fill="none" stroke="#e6c35c" stroke-width="1.6" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg>
+    <b>Video Messages</b><span>2 minutes or less</span>
+   </div>
+   <div>
+    <svg viewBox="0 0 24 24" fill="none" stroke="#e6c35c" stroke-width="1.6" aria-hidden="true"><path d="M4 20h4l11-11-4-4L4 16z"/><path d="M13 7l4 4"/></svg>
+    <b>Stories</b><span>For her keepsake</span>
+   </div>
+  </div>
+
+  <div class="photos">
+   <canvas class="fx" id="fx-vault" aria-hidden="true"></canvas>
+   <div style="position:relative">
+    <h3>Send Us Your Photos and Videos</h3>
+    <p>The more, the merrier. We're building a slideshow of Mary Ann's life to play during the party, and we'd love every photo you have of her:</p>
+    <ul>
+     <li>Old prints: just snap a picture of them with your phone</li>
+     <li>Holidays, weddings, vacations, and everyday moments</li>
+     <li>Photos of you together, from any decade</li>
+     <li>A short video message for Mary Ann, 2 minutes or less</li>
+    </ul>
+    <a class="btn solid big" href="https://www.dropbox.com/request/dijzh4j3aaltv2q26cu5" target="_blank" rel="noopener">Upload Photos and Videos</a>
+    <p class="small">No account needed. Upload as many as you like, as many times as you like. Please type your name when it asks, so we know who sent them.</p>
+   </div>
+  </div>
+
+  <div class="or caps">Write a Memory</div>
   <div class="prompts">
    <p>My fondest memory of Mary Ann is when&hellip;</p>
    <p>Mary Ann has impacted my life in the following way&hellip;</p>
@@ -219,33 +286,25 @@ footer{padding:56px 0 70px;border-top:1px solid var(--line);text-align:center}
     <textarea id="m-text" class="long" required></textarea>
    </div>
    <div>
-    <label class="choice"><input type="checkbox" id="m-files"> I'm also sending photos or a video message</label>
+    <label class="choice"><input type="checkbox" id="m-files"> I'm also sending photos or a video</label>
    </div>
    <div class="hp" aria-hidden="true"><label for="m-web">Website</label><input type="text" id="m-web" tabindex="-1" autocomplete="off"></div>
    <p class="err" id="m-err" role="alert"></p>
    <button class="btn solid" type="submit" id="m-btn">Add My Memory</button>
   </form>
   <div class="thanks" id="m-thanks" role="status">
-   <h3>Thank You!</h3>
-   <p>Your memory has been added to the book. Mary Ann is going to love it.</p>
+   <h3 class="gold">Thank You!</h3>
+   <p>Your memory is in the vault. Mary Ann is going to love it.</p>
    <button class="btn ghost" type="button" id="m-again">Add Another</button>
-  </div>
-
-  <div class="upload">
-   <h3>Photos and Video Messages</h3>
-   <p>Have a favorite photo with Mary Ann, or want to record a short video message? Upload it here. No account needed. Please put your name in the name box so we know who it's from, and keep videos to 2 minutes or less.</p>
-   <a class="btn solid" href="https://www.dropbox.com/request/dijzh4j3aaltv2q26cu5" target="_blank" rel="noopener">Upload Photos or Video</a>
   </div>
  </div>
 </section>
 
 <footer>
+ <canvas class="fx" id="fx-foot" aria-hidden="true"></canvas>
  <div class="wrap">
-  <p class="love">We look forward to celebrating the most wonderful woman,<br>we are so proud to call mother.</p>
-  <svg class="curl" viewBox="0 0 140 26" aria-hidden="true" fill="none" stroke="#c9a961" stroke-width="1.8" stroke-linecap="round">
-   <path d="M6 14c14 0 18-10 30-6s-2 14-8 8M134 14c-14 0-18-10-30-6s2 14 8 8M50 14c6-8 14-8 20 0 6-8 14-8 20 0"/>
-  </svg>
-  <p class="love" style="margin:0">Love,</p>
+  <p class="love">We look forward to celebrating the most wonderful woman, we are so proud to call mother.</p>
+  <p class="script gold lovescript">With love,</p>
   <p class="names">Mary, Ann Marie, John &amp; Teresa</p>
  </div>
 </footer>
@@ -255,21 +314,84 @@ footer{padding:56px 0 70px;border-top:1px solid var(--line);text-align:center}
  const RSVP_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdCH_awkzxSR8x-lf-wCkqRHro4ffkofn6v0yz7UmSZYnTilg/formResponse";
  const MEM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdUww5MMGaNIeTsWDMgZDHjsTzFXWX7TJXAI83ESyl08OtsJA/formResponse";
  const $ = id => document.getElementById(id);
+ const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+ // Gold glitter, confetti, and twinkles
+ const golds = ["#fff4c2","#f7dc84","#e9c768","#d9a93c","#c08f2c","#ffffff"];
+ function glitter(canvas, opts){
+  const ctx = canvas.getContext("2d");
+  let W = 0, H = 0, parts = [], raf = 0;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  function build(){
+   W = canvas.clientWidth; H = canvas.clientHeight;
+   canvas.width = W * dpr; canvas.height = H * dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+   parts = [];
+   const area = W * H / 10000;
+   // dense glitter band along the top edge, fading downward
+   for (let i = 0; i < area * opts.band; i++){
+    const y = Math.pow(Math.random(), 2.4) * H * opts.bandDepth;
+    parts.push({x:Math.random()*W, y, r:Math.random()*1.6+.3, c:golds[i%golds.length], tw:Math.random()*6.28, sp:Math.random()*.04+.01, star:false});
+   }
+   // scattered confetti dots
+   for (let i = 0; i < area * opts.confetti; i++){
+    parts.push({x:Math.random()*W, y:Math.random()*H, r:Math.random()*3+1.5, c:golds[i%5], tw:Math.random()*6.28, sp:Math.random()*.02+.005, star:false, dot:true});
+   }
+   // soft bokeh lights
+   for (let i = 0; i < opts.bokeh; i++){
+    parts.push({x:Math.random()*W, y:Math.random()*H*.8, r:Math.random()*26+10, c:"rgba(240,210,130,", bokeh:true, tw:Math.random()*6.28, sp:.006});
+   }
+   // twinkling four-point stars
+   for (let i = 0; i < opts.stars; i++){
+    parts.push({x:Math.random()*W, y:Math.random()*H*.7, r:Math.random()*7+5, tw:Math.random()*6.28, sp:Math.random()*.03+.015, star:true});
+   }
+  }
+  function drawStar(p, a){
+   const s = p.r * (0.6 + 0.4*a);
+   ctx.save(); ctx.translate(p.x, p.y); ctx.globalAlpha = a;
+   const g = ctx.createRadialGradient(0,0,0,0,0,s*1.4); g.addColorStop(0,"rgba(255,250,225,1)"); g.addColorStop(1,"rgba(255,230,150,0)");
+   ctx.fillStyle = g; ctx.beginPath();
+   ctx.moveTo(0,-s*1.6); ctx.quadraticCurveTo(0,0,s*1.6,0); ctx.quadraticCurveTo(0,0,0,s*1.6); ctx.quadraticCurveTo(0,0,-s*1.6,0); ctx.quadraticCurveTo(0,0,0,-s*1.6);
+   ctx.fill(); ctx.restore();
+  }
+  function frame(){
+   ctx.clearRect(0,0,W,H);
+   for (const p of parts){
+    p.tw += p.sp;
+    const a = 0.35 + 0.65 * (0.5 + 0.5*Math.sin(p.tw));
+    if (p.bokeh){
+     ctx.globalAlpha = 1;
+     const g = ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r);
+     g.addColorStop(0, p.c + (0.10*a).toFixed(3) + ")"); g.addColorStop(1, p.c + "0)");
+     ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,6.283); ctx.fill();
+    } else if (p.star){
+     drawStar(p, Math.max(0, Math.sin(p.tw)));
+    } else {
+     ctx.globalAlpha = p.dot ? 0.75 + 0.25*a : a;
+     ctx.fillStyle = p.c; ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,6.283); ctx.fill();
+    }
+   }
+   ctx.globalAlpha = 1;
+   if (!still) raf = requestAnimationFrame(frame);
+  }
+  const ro = new ResizeObserver(() => { cancelAnimationFrame(raf); build(); frame(); });
+  ro.observe(canvas);
+ }
+ glitter($("fx-hero"), {band:9, bandDepth:.42, confetti:.35, bokeh:14, stars:7});
+ glitter($("fx-vault"), {band:5, bandDepth:.35, confetti:.25, bokeh:4, stars:3});
+ glitter($("fx-foot"), {band:0, bandDepth:0, confetti:.6, bokeh:6, stars:3});
 
  async function send(url, fields){
-  const body = new URLSearchParams(fields);
-  await fetch(url, {method:"POST", mode:"no-cors", body});
+  await fetch(url, {method:"POST", mode:"no-cors", body:new URLSearchParams(fields)});
  }
  function showErr(el, msg){ el.textContent = msg; el.style.display = msg ? "block" : "none"; }
 
  // RSVP
  const rForm = $("rsvpForm");
  const yesOnly = [...document.querySelectorAll(".if-yes")];
- function syncYes(){
+ rForm.addEventListener("change", () => {
   const v = (rForm.querySelector("input[name=att]:checked")||{}).value;
   yesOnly.forEach(el => el.style.display = v === "Sorry, I can't make it" ? "none" : "");
- }
- rForm.addEventListener("change", syncYes);
+ });
  rForm.addEventListener("submit", async e => {
   e.preventDefault();
   const err = $("r-err");
@@ -294,7 +416,7 @@ footer{padding:56px 0 70px;border-top:1px solid var(--line);text-align:center}
    rForm.style.display = "none";
    $("r-thanks-msg").textContent = yes
     ? "Your RSVP is in for " + count + (count === "1" ? " person" : " people") + ". We can't wait to celebrate with you."
-    : "Thank you for letting us know. You'll be missed, and you can still add a memory to the book below.";
+    : "Thank you for letting us know. You'll be missed, and you can still send photos and memories below.";
    $("r-thanks").style.display = "block";
   } catch (x) {
    btn.disabled = false; btn.textContent = "Send My RSVP";
