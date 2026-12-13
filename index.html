@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>You're Invited</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="googlebot" content="noindex, nofollow">
+<meta property="og:title" content="You're Invited">
+<meta property="og:description" content="Saturday, May 15, 2027. Open for the details, and please keep it to yourself.">
+<meta name="description" content="Saturday, May 15, 2027. Open for the details.">
+<meta name="theme-color" content="#0d0d0d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Oswald:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--panel:#161513;--gold:#c9a961;--champ:#e9dcb5;--ink:#f6f1e4;--muted:#b9b09a;--line:rgba(201,169,97,.35)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.6 "Cormorant Garamond",Georgia,serif;overflow-x:clip}
+a{color:var(--champ)}
+.wrap{max-width:720px;margin:0 auto;padding:0 22px}
+section{padding:56px 0;border-top:1px solid var(--line)}
+h2{font:400 clamp(30px,6vw,42px)/1.1 "Abril Fatface",Georgia,serif;color:var(--ink);margin:0 0 6px;text-align:center}
+.sub{font:400 15px/1.4 Oswald,Arial,sans-serif;letter-spacing:.08em;color:var(--gold);text-align:center;margin:0 0 28px}
+p{margin:0 0 16px}
+
+/* Hero */
+.hero{min-height:100svh;display:grid;place-items:center;text-align:center;padding:48px 0 40px;
+ background:radial-gradient(ellipse at 50% 35%,#24211b 0%,#0d0d0d 62%)}
+.rays{width:120px;height:44px;margin:0 auto 6px;display:block}
+.limited{font:500 15px Oswald,Arial,sans-serif;letter-spacing:.14em;color:var(--champ);display:flex;align-items:center;justify-content:center;gap:12px}
+.limited svg{width:64px;height:22px}
+.join{font:500 clamp(20px,4.5vw,26px)/1.3 "Cormorant Garamond",Georgia,serif;font-style:italic;color:var(--champ);margin:18px 0 4px}
+.surprise{font:400 clamp(44px,12vw,92px)/1 "Abril Fatface",Georgia,serif;color:var(--ink);margin:4px 0 0;letter-spacing:.02em;
+ text-shadow:3px 3px 0 var(--gold)}
+.ninety{font:400 clamp(26px,6vw,40px)/1.15 "Abril Fatface",Georgia,serif;color:var(--ink);margin:8px 0 0}
+.curl{width:140px;height:26px;display:block;margin:14px auto}
+.ribbon{display:inline-block;position:relative;margin:6px auto 0;padding:10px 34px;border:1.5px solid var(--champ);
+ font:500 clamp(17px,4vw,22px) Oswald,Arial,sans-serif;letter-spacing:.06em;color:var(--gold);transform:rotate(-3deg);background:var(--bg)}
+.ribbon:before,.ribbon:after{content:"";position:absolute;top:8px;width:26px;height:100%;border:1.5px solid var(--champ);z-index:-1;background:var(--bg)}
+.ribbon:before{left:-20px;border-right:0}.ribbon:after{right:-20px;border-left:0}
+.honoree{font:600 clamp(26px,6vw,36px)/1.2 "Cormorant Garamond",Georgia,serif;color:var(--champ);margin:28px 0 0}
+.when{font:500 17px/1.5 Oswald,Arial,sans-serif;letter-spacing:.06em;color:var(--ink);margin:14px 0 0}
+.hush{display:inline-block;margin-top:26px;font:500 14px/1.4 Oswald,Arial,sans-serif;letter-spacing:.06em;color:var(--bg);background:var(--gold);padding:8px 16px;border-radius:999px}
+.jump{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+
+/* Buttons */
+.btn{display:inline-block;min-height:48px;padding:12px 26px;border-radius:4px;border:1.5px solid var(--gold);
+ font:500 17px/1.4 Oswald,Arial,sans-serif;letter-spacing:.06em;text-decoration:none;cursor:pointer;text-align:center}
+.btn.solid{background:var(--gold);color:#0d0d0d}
+.btn.ghost{background:transparent;color:var(--champ)}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,label.choice:focus-within{outline:3px solid var(--champ);outline-offset:3px}
+.btn[disabled]{opacity:.6;cursor:wait}
+
+/* Details */
+.details{display:grid;gap:22px}
+.item{text-align:center}
+.item h3{font:500 15px Oswald,Arial,sans-serif;letter-spacing:.12em;color:var(--gold);margin:0 0 4px}
+.item .big{font:600 24px/1.3 "Cormorant Garamond",Georgia,serif;color:var(--ink)}
+.item .note{color:var(--muted);font-size:18px}
+.timeline{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px 0 0}
+.timeline div{border:1px solid var(--line);padding:12px 6px;border-radius:4px}
+.timeline b{display:block;font:500 20px Oswald,Arial,sans-serif;color:var(--champ)}
+.timeline span{font-size:16px;color:var(--muted);line-height:1.3;display:block}
+.timeline .key{border-color:var(--gold);background:rgba(201,169,97,.1)}
+
+/* Forms */
+form{display:grid;gap:18px;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:24px}
+label{display:block;font:500 15px/1.4 Oswald,Arial,sans-serif;letter-spacing:.05em;color:var(--champ);margin-bottom:6px}
+.opt{color:var(--muted);font-weight:400}
+input[type=text],input[type=number],textarea{width:100%;font:500 17px/1.4 "Cormorant Garamond",Georgia,serif;font-size:18px;color:var(--ink);
+ background:#0d0d0d;border:1px solid #5b5240;border-radius:4px;padding:12px 14px}
+input[type=number]{max-width:140px}
+textarea{min-height:110px;resize:vertical}
+textarea.long{min-height:200px}
+.choices{display:grid;gap:10px}
+label.choice{display:flex;align-items:center;gap:12px;min-height:48px;padding:10px 14px;border:1px solid #5b5240;border-radius:4px;cursor:pointer;
+ font:500 18px "Cormorant Garamond",Georgia,serif;letter-spacing:0;color:var(--ink);margin:0}
+label.choice input{width:20px;height:20px;accent-color:var(--gold)}
+.prompts{border-left:2px solid var(--gold);padding:4px 0 4px 16px;margin:0 0 22px;color:var(--champ);font-style:italic}
+.prompts p{margin:0 0 6px}
+.err{color:#ffb4a8;font:500 15px Oswald,Arial,sans-serif;letter-spacing:.03em;display:none;margin:0}
+.thanks{display:none;text-align:center;background:var(--panel);border:1px solid var(--gold);border-radius:6px;padding:28px 22px}
+.thanks h3{font:400 30px/1.1 "Abril Fatface",Georgia,serif;margin:0 0 8px;color:var(--ink)}
+.alt{text-align:center;color:var(--muted);font-size:18px;margin-top:18px}
+.upload{margin-top:26px;text-align:center;border:1px dashed var(--gold);border-radius:6px;padding:24px 18px}
+.upload h3{font:500 17px Oswald,Arial,sans-serif;letter-spacing:.08em;color:var(--gold);margin:0 0 8px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+footer{padding:56px 0 70px;border-top:1px solid var(--line);text-align:center}
+.love{font:italic 500 22px/1.5 "Cormorant Garamond",Georgia,serif;color:var(--champ)}
+.names{font:400 clamp(24px,5vw,32px)/1.3 "Abril Fatface",Georgia,serif;color:var(--ink);margin-top:10px}
+@media (max-width:520px){body{font-size:18px}form{padding:18px}.timeline b{font-size:17px}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+ <div class="wrap">
+  <svg class="rays" viewBox="0 0 120 44" aria-hidden="true" fill="none" stroke="#c9a961" stroke-width="2.5" stroke-linecap="round">
+   <path d="M60 4v26M44 8l7 22M76 8l-7 22M30 16l14 16M90 16L76 32"/>
+  </svg>
+  <div class="limited">
+   <svg viewBox="0 0 64 22" aria-hidden="true" fill="none" stroke="#c9a961" stroke-width="1.6"><path d="M62 11H24c-8 0-10-8-4-9 5-1 6 6 1 7-6 2-12-2-19 2"/></svg>
+   Limited Edition
+   <svg viewBox="0 0 64 22" aria-hidden="true" fill="none" stroke="#c9a961" stroke-width="1.6" style="transform:scaleX(-1)"><path d="M62 11H24c-8 0-10-8-4-9 5-1 6 6 1 7-6 2-12-2-19 2"/></svg>
+  </div>
+  <p class="join">Join us for a</p>
+  <h1 class="surprise">SURPRISE</h1>
+  <p class="ninety">90th Birthday Celebration</p>
+  <svg class="curl" viewBox="0 0 140 26" aria-hidden="true" fill="none" stroke="#c9a961" stroke-width="1.8" stroke-linecap="round">
+   <path d="M6 14c14 0 18-10 30-6s-2 14-8 8M134 14c-14 0-18-10-30-6s2 14 8 8M50 14c6-8 14-8 20 0 6-8 14-8 20 0"/>
+  </svg>
+  <div class="ribbon">Aged to Perfection</div>
+  <p class="honoree">for Mary Ann Maggio</p>
+  <p class="when">Saturday, May 15, 2027 &middot; 12:00 to 4:30 pm<br>Nyack Seaport &middot; Nyack, New York</p>
+  <span class="hush">Shh! It's a surprise. Please don't share or post this link.</span>
+  <div class="jump">
+   <a class="btn solid" href="#rsvp">RSVP</a>
+   <a class="btn ghost" href="#memories">Add a Memory</a>
+  </div>
+ </div>
+</header>
+
+<section id="details">
+ <div class="wrap">
+  <h2>The Details</h2>
+  <p class="sub">Please arrive promptly</p>
+  <div class="details">
+   <div class="item">
+    <h3>When</h3>
+    <div class="big">Saturday, May 15, 2027</div>
+    <div class="timeline">
+     <div class="key"><b>12:00</b><span>Please arrive by noon</span></div>
+     <div class="key"><b>12:30</b><span>Mary Ann arrives. Surprise!</span></div>
+     <div><b>4:30</b><span>Celebration ends</span></div>
+    </div>
+   </div>
+   <div class="item">
+    <h3>Where</h3>
+    <div class="big">Nyack Seaport</div>
+    <div>21 Burd Street, Nyack, New York 10960</div>
+    <div class="note"><a href="https://www.google.com/maps/search/?api=1&query=21+Burd+Street+Nyack+NY+10960" target="_blank" rel="noopener">Open in Maps</a></div>
+   </div>
+   <div class="item">
+    <h3>Parking</h3>
+    <div class="big">Valet Parking</div>
+    <div>2 Spear Street, Nyack, New York 10960</div>
+    <div class="note"><a href="https://www.google.com/maps/search/?api=1&query=2+Spear+Street+Nyack+NY+10960" target="_blank" rel="noopener">Open in Maps</a></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="rsvp">
+ <div class="wrap">
+  <h2>RSVP</h2>
+  <p class="sub">Kindly reply by April 1, 2027</p>
+  <form id="rsvpForm" novalidate>
+   <div>
+    <label for="r-name">Your Name</label>
+    <input type="text" id="r-name" autocomplete="name" required>
+   </div>
+   <div>
+    <label id="r-att-l">Will You Be Joining Us?</label>
+    <div class="choices" role="radiogroup" aria-labelledby="r-att-l">
+     <label class="choice"><input type="radio" name="att" value="Yes, I will be there"> Yes, I'll be there!</label>
+     <label class="choice"><input type="radio" name="att" value="Sorry, I can't make it"> Sorry, I can't make it</label>
+    </div>
+   </div>
+   <div class="if-yes">
+    <label for="r-count">How Many in Your Party (Including You)?</label>
+    <input type="number" id="r-count" min="1" max="20" inputmode="numeric" value="1">
+   </div>
+   <div class="if-yes">
+    <label for="r-guests">Names of Everyone in Your Party <span class="opt">(optional)</span></label>
+    <textarea id="r-guests"></textarea>
+   </div>
+   <div class="if-yes">
+    <label for="r-allergy">Any Food Allergies or Dietary Needs? <span class="opt">(optional)</span></label>
+    <textarea id="r-allergy"></textarea>
+   </div>
+   <div class="hp" aria-hidden="true"><label for="r-web">Website</label><input type="text" id="r-web" tabindex="-1" autocomplete="off"></div>
+   <p class="err" id="r-err" role="alert"></p>
+   <button class="btn solid" type="submit" id="r-btn">Send My RSVP</button>
+  </form>
+  <div class="thanks" id="r-thanks" role="status">
+   <h3>Thank You!</h3>
+   <p id="r-thanks-msg">Your RSVP is in. We can't wait to celebrate with you.</p>
+   <p>Remember: it's a surprise, so mum's the word.</p>
+  </div>
+  <p class="alt">Rather text? Text Teresa at <a href="sms:+18456426799">(845) 642-6799</a> by April 1, 2027.</p>
+ </div>
+</section>
+
+<section id="memories">
+ <div class="wrap">
+  <h2>The Memory Book</h2>
+  <p class="sub">Your words are the gift &middot; Please send by April 20, 2027</p>
+  <p>We're creating a memory book for Mary Ann's gift. Please write something to add to it. Here are a few ideas to get you started:</p>
+  <div class="prompts">
+   <p>My fondest memory of Mary Ann is when&hellip;</p>
+   <p>Mary Ann has impacted my life in the following way&hellip;</p>
+   <p>What I love most about Mary Ann is&hellip;</p>
+  </div>
+  <form id="memForm" novalidate>
+   <div>
+    <label for="m-name">Your Name</label>
+    <input type="text" id="m-name" autocomplete="name" required>
+   </div>
+   <div>
+    <label for="m-how">How You Know Mary Ann <span class="opt">(optional)</span></label>
+    <input type="text" id="m-how" placeholder="Neighbor, cousin, friend from church&hellip;">
+   </div>
+   <div>
+    <label for="m-text">Your Memory or Message</label>
+    <textarea id="m-text" class="long" required></textarea>
+   </div>
+   <div>
+    <label class="choice"><input type="checkbox" id="m-files"> I'm also sending photos or a video message</label>
+   </div>
+   <div class="hp" aria-hidden="true"><label for="m-web">Website</label><input type="text" id="m-web" tabindex="-1" autocomplete="off"></div>
+   <p class="err" id="m-err" role="alert"></p>
+   <button class="btn solid" type="submit" id="m-btn">Add My Memory</button>
+  </form>
+  <div class="thanks" id="m-thanks" role="status">
+   <h3>Thank You!</h3>
+   <p>Your memory has been added to the book. Mary Ann is going to love it.</p>
+   <button class="btn ghost" type="button" id="m-again">Add Another</button>
+  </div>
+
+  <div class="upload">
+   <h3>Photos and Video Messages</h3>
+   <p>Have a favorite photo with Mary Ann, or want to record a short video message? Upload it here. No account needed. Please put your name in the name box so we know who it's from, and keep videos to 2 minutes or less.</p>
+   <a class="btn solid" href="https://www.dropbox.com/request/dijzh4j3aaltv2q26cu5" target="_blank" rel="noopener">Upload Photos or Video</a>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap">
+  <p class="love">We look forward to celebrating the most wonderful woman,<br>we are so proud to call mother.</p>
+  <svg class="curl" viewBox="0 0 140 26" aria-hidden="true" fill="none" stroke="#c9a961" stroke-width="1.8" stroke-linecap="round">
+   <path d="M6 14c14 0 18-10 30-6s-2 14-8 8M134 14c-14 0-18-10-30-6s2 14 8 8M50 14c6-8 14-8 20 0 6-8 14-8 20 0"/>
+  </svg>
+  <p class="love" style="margin:0">Love,</p>
+  <p class="names">Mary, Ann Marie, John &amp; Teresa</p>
+ </div>
+</footer>
+
+<script>
+{
+ const RSVP_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdCH_awkzxSR8x-lf-wCkqRHro4ffkofn6v0yz7UmSZYnTilg/formResponse";
+ const MEM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdUww5MMGaNIeTsWDMgZDHjsTzFXWX7TJXAI83ESyl08OtsJA/formResponse";
+ const $ = id => document.getElementById(id);
+
+ async function send(url, fields){
+  const body = new URLSearchParams(fields);
+  await fetch(url, {method:"POST", mode:"no-cors", body});
+ }
+ function showErr(el, msg){ el.textContent = msg; el.style.display = msg ? "block" : "none"; }
+
+ // RSVP
+ const rForm = $("rsvpForm");
+ const yesOnly = [...document.querySelectorAll(".if-yes")];
+ function syncYes(){
+  const v = (rForm.querySelector("input[name=att]:checked")||{}).value;
+  yesOnly.forEach(el => el.style.display = v === "Sorry, I can't make it" ? "none" : "");
+ }
+ rForm.addEventListener("change", syncYes);
+ rForm.addEventListener("submit", async e => {
+  e.preventDefault();
+  const err = $("r-err");
+  if ($("r-web").value) return;
+  const name = $("r-name").value.trim();
+  const att = (rForm.querySelector("input[name=att]:checked")||{}).value;
+  const yes = att === "Yes, I will be there";
+  const count = yes ? String(parseInt($("r-count").value, 10) || "") : "0";
+  if (!name) return showErr(err, "Please add your name.");
+  if (!att) return showErr(err, "Please let us know if you can join us.");
+  if (yes && !(parseInt(count,10) >= 1)) return showErr(err, "Please tell us how many are in your party.");
+  showErr(err, "");
+  const btn = $("r-btn"); btn.disabled = true; btn.textContent = "Sending...";
+  try {
+   await send(RSVP_URL, {
+    "entry.1930926878": name,
+    "entry.904087022": att,
+    "entry.306387538": count,
+    "entry.803547120": yes ? $("r-guests").value.trim() : "",
+    "entry.820601087": yes ? $("r-allergy").value.trim() : ""
+   });
+   rForm.style.display = "none";
+   $("r-thanks-msg").textContent = yes
+    ? "Your RSVP is in for " + count + (count === "1" ? " person" : " people") + ". We can't wait to celebrate with you."
+    : "Thank you for letting us know. You'll be missed, and you can still add a memory to the book below.";
+   $("r-thanks").style.display = "block";
+  } catch (x) {
+   btn.disabled = false; btn.textContent = "Send My RSVP";
+   showErr(err, "That didn't go through. Please check your connection and try again, or text Teresa.");
+  }
+ });
+
+ // Memories
+ const mForm = $("memForm");
+ mForm.addEventListener("submit", async e => {
+  e.preventDefault();
+  const err = $("m-err");
+  if ($("m-web").value) return;
+  const name = $("m-name").value.trim();
+  const text = $("m-text").value.trim();
+  if (!name) return showErr(err, "Please add your name.");
+  if (!text) return showErr(err, "Please write your memory or message.");
+  showErr(err, "");
+  const btn = $("m-btn"); btn.disabled = true; btn.textContent = "Sending...";
+  try {
+   await send(MEM_URL, {
+    "entry.71754818": name,
+    "entry.946843751": $("m-how").value.trim(),
+    "entry.612390028": text,
+    "entry.671983619": $("m-files").checked ? "Yes" : ""
+   });
+   mForm.style.display = "none";
+   $("m-thanks").style.display = "block";
+  } catch (x) {
+   showErr(err, "That didn't go through. Please check your connection and try again.");
+  } finally {
+   btn.disabled = false; btn.textContent = "Add My Memory";
+  }
+ });
+ $("m-again").addEventListener("click", () => {
+  $("m-text").value = ""; $("m-files").checked = false;
+  $("m-thanks").style.display = "none"; mForm.style.display = "";
+  $("m-text").focus();
+ });
+}
+</script>
+</body>
+</html>
