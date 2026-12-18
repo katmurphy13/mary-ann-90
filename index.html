@@ -262,10 +262,6 @@ footer{position:relative;overflow:hidden;padding:70px 0 80px;border-top:1px soli
     <label for="r-guests">Names of Everyone in Your Party <span class="opt">(optional)</span></label>
     <textarea id="r-guests"></textarea>
    </div>
-   <div class="if-yes">
-    <label for="r-allergy">Any Food Allergies, Dietary Needs, or Anything Else We Should Know? <span class="opt">(optional)</span></label>
-    <textarea id="r-allergy"></textarea>
-   </div>
    <div class="hp" aria-hidden="true"><label for="r-web">Website</label><input type="text" id="r-web" tabindex="-1" autocomplete="off"></div>
    <p class="err" id="r-err" role="alert"></p>
    <button class="btn solid" type="submit" id="r-btn">Send My RSVP</button>
@@ -329,13 +325,6 @@ footer{position:relative;overflow:hidden;padding:70px 0 80px;border-top:1px soli
    <div>
     <label for="m-name">Your Name</label>
     <input type="text" id="m-name" autocomplete="name" required>
-   </div>
-   <div>
-    <label id="m-how-l">How You Know Mary Ann</label>
-    <div class="choices two" role="radiogroup" aria-labelledby="m-how-l">
-     <label class="choice"><input type="radio" name="how" value="Friend"> Friend</label>
-     <label class="choice"><input type="radio" name="how" value="Family"> Family</label>
-    </div>
    </div>
    <div>
     <label for="m-text">Your Memory or Message</label>
@@ -514,8 +503,7 @@ footer{position:relative;overflow:hidden;padding:70px 0 80px;border-top:1px soli
     "entry.1930926878": name,
     "entry.904087022": att,
     "entry.306387538": count,
-    "entry.803547120": yes ? $("r-guests").value.trim() : "",
-    "entry.820601087": yes ? $("r-allergy").value.trim() : ""
+    "entry.803547120": yes ? $("r-guests").value.trim() : ""
    });
    rForm.style.display = "none";
    $("r-thanks-msg").textContent = yes
@@ -543,7 +531,6 @@ footer{position:relative;overflow:hidden;padding:70px 0 80px;border-top:1px soli
   try {
    await send(MEM_URL, {
     "entry.71754818": name,
-    "entry.946843751": (mForm.querySelector("input[name=how]:checked")||{}).value || "",
     "entry.612390028": text,
     "entry.671983619": $("m-files").checked ? "Yes" : ""
    });
