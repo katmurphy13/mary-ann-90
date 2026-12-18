@@ -27,5 +27,5 @@ canvas{position:absolute;inset:0}
 <script>
 const c=document.getElementById('c').getContext('2d');const g=["#fff4c2","#f7dc84","#e9c768","#d9a93c","#c08f2c","#ffffff"];
 for(let i=0;i<900;i++){const y=Math.pow(Math.random(),2.4)*630*.45;c.globalAlpha=Math.random()*.7+.3;c.fillStyle=g[i%6];c.beginPath();c.arc(Math.random()*1200,y,Math.random()*1.8+.3,0,7);c.fill();}
-for(let i=0;i<60;i++){c.globalAlpha=.8;c.fillStyle=g[i%5];c.beginPath();c.arc(Math.random()*1200,Math.random()*630,Math.random()*3+1.5,0,7);c.fill();}
+for(let i=0;i<60;i++){c.globalAlpha=.8;c.fillStyle=g[i%5];c.beginPath();c.arc(Math.random()<.5?Math.random()*170+8:1192-Math.random()*170,Math.random()*630,Math.random()*3+1.5,0,7);c.fill();}
 </script></body></html>
