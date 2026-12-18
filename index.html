@@ -65,8 +65,14 @@ canvas.fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z
 .name{font-size:clamp(54px,15vw,96px);margin-left:auto;margin-right:auto;filter:drop-shadow(0 2px 10px rgba(230,195,92,.3))}
 .when{margin:22px auto 0;font:500 17px/1.6 Montserrat,Arial,sans-serif;color:var(--soft)}
 .when b{color:var(--ink);font-weight:700}
-.hush{display:block;margin:24px auto 0;max-width:420px;font:italic 600 19px/1.5 "Playfair Display",Georgia,serif;letter-spacing:.02em}
-.hush span{display:block;font:600 16px/1.5 Montserrat,Arial,sans-serif;font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);margin-top:2px}
+.hush{position:relative;display:block;margin:20px auto 0;padding:10px 0 12px;text-align:center}
+.hush canvas{position:absolute;left:50%;top:-14px;width:100vw;max-width:900px;height:calc(100% + 28px);transform:translateX(-50%);pointer-events:none}
+.hush b{position:relative;display:inline-block;font:italic 700 22px/1.35 "Playfair Display",Georgia,serif;filter:drop-shadow(0 0 6px rgba(0,0,0,.9))}
+.hush .line{position:relative;display:block;font:600 16px/1.4 Montserrat,Arial,sans-serif;letter-spacing:.02em;color:#fff;white-space:nowrap;margin-top:2px;
+ text-shadow:0 0 6px #000,0 0 10px #000,0 0 3px #000}
+.hush .spark{width:26px;height:26px;top:6px}
+.hush .k1{left:6%}.hush .k2{right:6%;top:2px;width:20px;height:20px;animation-delay:.8s}
+.hush .k3{right:16%;top:auto;bottom:-4px;width:16px;height:16px;animation-delay:1.3s}.hush .k4{left:15%;top:auto;bottom:-2px;width:18px;height:18px;animation-delay:.4s}
 .jump{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
 
 /* Buttons */
@@ -150,14 +156,16 @@ footer{position:relative;overflow:hidden;padding:70px 0 80px;border-top:1px soli
 
 @media (max-width:520px){
  body{font-size:17px}form{padding:20px}
- .hero{min-height:0;padding:30px 0 48px}
+ .hero{min-height:0;padding:16px 0 44px}
+ .hero .caps{margin-bottom:0}
+ .hush{margin-top:12px}
  .surprise{font-size:clamp(48px,14vw,64px)}
- .ninety .num{font-size:clamp(100px,27vw,124px)}
+ .ninety .num{font-size:clamp(96px,25vw,120px)}
  .ninety .th{font-size:clamp(34px,9vw,44px)}
  .bday{font-size:clamp(22px,6.4vw,28px);margin-top:4px}
- .honor{margin:14px 0 0}
+ .honor{margin:8px 0 0}
  .name{font-size:clamp(48px,13.5vw,62px)}
- .when{margin-top:12px;font-size:19px}
+ .when{margin-top:6px;font-size:19px;line-height:1.5}
  .three{grid-template-columns:1fr}.three div{display:grid;grid-template-columns:40px 1fr;text-align:left;align-items:center;gap:0 12px;padding:14px}
  .three svg{grid-row:span 2;margin:0}
 }
@@ -176,7 +184,12 @@ footer{position:relative;overflow:hidden;padding:70px 0 80px;border-top:1px soli
   <p class="caps honor">In honor of</p>
   <h1 class="script name gold">Mary Ann Maggio</h1>
   <p class="when"><b>Saturday, May 15, 2027</b><br>12:00 to 4:30 pm<br>Nyack Seaport &middot; Nyack, New York</p>
-  <p class="hush"><b class="gold">Shh! It's a surprise.</b><span>Please don't share or post this link</span></p>
+  <div class="hush">
+   <canvas id="fx-hush" aria-hidden="true"></canvas>
+   <span class="spark k1" aria-hidden="true"></span><span class="spark k2" aria-hidden="true"></span><span class="spark k3" aria-hidden="true"></span><span class="spark k4" aria-hidden="true"></span>
+   <b class="gold">Shh! It's a surprise.</b>
+   <span class="line">Please don't share or post this link</span>
+  </div>
   <div class="jump">
    <a class="btn ghost" href="#rsvp">RSVP</a>
    <a class="btn ghost" href="#vault">Send Photos &amp; Memories</a>
@@ -368,7 +381,7 @@ footer{position:relative;overflow:hidden;padding:70px 0 80px;border-top:1px soli
   let boxes = [];
   function measure(){
    const cr = canvas.getBoundingClientRect();
-   boxes = [...canvas.parentElement.querySelectorAll("p,h1,h2,h3,li,a,.ninety,.three div")].filter(el => el.offsetParent !== null).map(el => {
+   boxes = [...canvas.parentElement.querySelectorAll("p,h1,h2,h3,li,a,.ninety,.three div,.hush")].filter(el => el.offsetParent !== null).map(el => {
     const r = el.getBoundingClientRect();
     return [r.left - cr.left - 10, r.top - cr.top - 8, r.right - cr.left + 10, r.bottom - cr.top + 8];
    });
@@ -434,6 +447,42 @@ footer{position:relative;overflow:hidden;padding:70px 0 80px;border-top:1px soli
  glitter($("fx-hero"), {band:9, bandDepth:.42, confetti:.35, bokeh:14, stars:7});
  glitter($("fx-vault"), {band:5, bandDepth:.35, confetti:.25, bokeh:4, stars:3});
  glitter($("fx-foot"), {band:0, bandDepth:0, confetti:.6, bokeh:6, stars:3});
+
+ // Dense band of gold sparkles behind the surprise note
+ (function(canvas){
+  const ctx = canvas.getContext("2d"), host = canvas.parentElement;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  let W = 0, H = 0, parts = [], raf = 0;
+  function build(){
+   W = canvas.clientWidth; H = canvas.clientHeight;
+   canvas.width = W * dpr; canvas.height = H * dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+   const cr = canvas.getBoundingClientRect();
+   const boxes = [...host.querySelectorAll("b,.line")].map(el => { const r = el.getBoundingClientRect(); return [r.left-cr.left, r.top-cr.top, r.right-cr.left, r.bottom-cr.top]; });
+   parts = [];
+   const n = Math.round(W * 1.6);
+   for (let i = 0; i < n; i++){
+    const g = (Math.random()+Math.random()+Math.random())/3;
+    const x = Math.random()*W, y = g*H;
+    const big = Math.random() < .1;
+    const r = big ? Math.random()*2.2+1.6 : Math.random()*1.3+.35;
+    const behind = boxes.some(b => x > b[0] && x < b[2] && y > b[1] && y < b[3]);
+    if (behind && big) continue;
+    parts.push({x, y, r, c:golds[i%golds.length], tw:Math.random()*6.28, sp:Math.random()*.06+.02, max: behind ? .45 : 1});
+   }
+  }
+  function frame(){
+   ctx.clearRect(0,0,W,H);
+   for (const p of parts){
+    p.tw += p.sp;
+    ctx.globalAlpha = p.max * (0.35 + 0.65*(0.5 + 0.5*Math.sin(p.tw)));
+    ctx.fillStyle = p.c; ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,6.283); ctx.fill();
+   }
+   ctx.globalAlpha = 1;
+   if (!still) raf = requestAnimationFrame(frame);
+  }
+  new ResizeObserver(() => { cancelAnimationFrame(raf); build(); frame(); }).observe(canvas);
+  if (document.fonts) document.fonts.ready.then(() => { cancelAnimationFrame(raf); build(); frame(); });
+ })($("fx-hush"));
 
  async function send(url, fields){
   await fetch(url, {method:"POST", mode:"no-cors", body:new URLSearchParams(fields)});
